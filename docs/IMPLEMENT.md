@@ -2976,7 +2976,7 @@ Files:
 - `docs/IMPLEMENT.md` (modified)
 - `docs/MANUAL_TEST_CHECKLIST.md` (modified)
 
-## 0.9.0 배포 — 준비
+## 0.9.0 배포 — 완료
 
 Refs: RQ-21, RQ-38, RQ-39, RQ-40, DC-62
 
@@ -2987,7 +2987,8 @@ Refs: RQ-21, RQ-38, RQ-39, RQ-40, DC-62
 - [x] CHANGELOG의 Unreleased를 `0.9.0 — 2026-11-24`로 옮기고 리뷰 반영 동작(종료 코드 2, 앞 블록에 붙은 라벨, 일반 문장 무보고)을 맞춘다.
   0.8.0 표기의 `(planned)`를 뺀다(실제 게시 2026-11-08T00:15:53Z).
 - [x] check·Node 테스트·설치 통합·pack dry-run을 0.9.0 후보에서 실행한다.
-- [ ] 사용자가 고른 경로로 main에 반영하고, main의 플랫폼 CI 통과 뒤 `v0.9.0` 태그를 푸시한다. npm 게시와 provenance를 확인한다.
+- [x] 사용자가 고른 경로로 main에 반영하고, main의 플랫폼 CI 통과 뒤 `v0.9.0` 태그를 푸시한다. npm 게시와 provenance를 확인한다.
+  사용자 선택: PR을 만들고 병합, 태그는 Claude가 푸시한다(2026-11-24).
 
 기준 검증: `27201f7`의 check·Node 253·Chrome 56 통과. 종료: npm latest 0.9.0과 gitHead가 태그 커밋과 같다.
 
@@ -2999,6 +3000,15 @@ Files:
 - `package-lock.json` (modified)
 - `CHANGELOG.md` (modified)
 - `docs/DESIGN.md` (modified)
+- `docs/IMPLEMENT.md` (modified)
+
+게시(2026-11-24): [PR #6](https://github.com/superlucky84/docatlas/pull/6)의 플랫폼 CI 네 조합(macOS·Windows × Node 22·24)이 통과했고,
+사용자가 02:17:48Z에 병합했다(병합 커밋 `fba3e24`). main의 Platform checks run 45311323600 네 조합 통과 뒤 `fba3e24`에 경량 태그
+`v0.9.0`을 푸시했다(이전 태그와 같은 형식). Publish to npm run 45312117609가 성공했고 로그에 `+ docatlas@0.9.0`(65파일)과 서명된 provenance가 있다.
+게시 직후 npm 조회는 몇 분 동안 404·latest 0.8.0이었고, 02:26:55Z 게시 시각으로 registry에서 latest 0.9.0·gitHead `fba3e24`·provenance를 확인했다.
+빈 npm 캐시의 `npx docatlas@0.9.0`이 `--version` 0.9.0을 출력하고, 체크리스트 아래 붙은 펜스 기록을 읽고 라벨 메모를 `files-label`로 보고하며 종료 코드 1을 냈다.
+
+Files:
 - `docs/IMPLEMENT.md` (modified)
 
 ## 검증 예제와 기록
@@ -3230,12 +3240,10 @@ npm ci가 받아 둔 잠금파일의 tarball만으로는 새 의존성 트리를
 이 프로젝트의 현재 인계는 이 블록 하나다. 이전 내용은 git 이력에 남는다.
 2026-10-28 이전의 인계와 검증 기록은 [인계 이력](./handoff/HISTORY.md#구현-계획에서-옮긴-기록)에 있다.
 
-- 현재 작업(2026-11-24): RQ-38~40과 0.9.0 배포. 브랜치 `feat/record-format-diagnostics`,
-  계획 `a53d6d9`, 구현 `491e02d`, 리뷰 반영 `27201f7`, 그리고 이 인계를 포함한 0.9.0 배포 준비 커밋.
-  [작업 절](#기록-형식-완화와-형식-진단--계획), [배포 절](#090-배포--준비).
-- 완료: 1~3단계, Test Hardening, Integration Test, reviewer 검토 반영, 0.9.0 버전·CHANGELOG 준비와 로컬 검증.
-- 검증: check(102 JS·kit 1.6.0), Node 253/253, Chrome 56/56(`27201f7`), 설치 통합 8/8, pack 0.9.0 65파일·110,353바이트.
-- 다음: main 반영(사용자가 고른 경로) → main 플랫폼 CI 통과 → `v0.9.0` 태그 푸시 → Publish to npm 결과·npm latest·gitHead·provenance 확인.
+- 현재 상태(2026-11-24): RQ-38~40을 0.9.0으로 게시했다. PR #6 병합 `fba3e24`, 태그 `v0.9.0`, Publish to npm run 45312117609 성공,
+  npm latest 0.9.0·gitHead `fba3e24`·provenance 확인. [작업 절](#기록-형식-완화와-형식-진단--계획), [배포 절](#090-배포--완료).
+- 검증: 로컬 check·Node 253·Chrome 56·설치 통합 8, PR·main 플랫폼 CI 네 조합, 빈 캐시 npx 실행.
+- 다음(선택): GitHub 릴리스 노트 작성, wiki·ctxbin 사본 갱신(kit 1.6.0), 비공개 업무 저장소의 남은 기록 오류 4개 정리(그 저장소의 별도 작업).
 - 남은 인수: M-42~45 사람 확인, M-45의 실제 designer 세션, 독립 합성 에이전트 확인(선택). 기존 M-39·40, DC-46 최종 UX·DC-49 검토, 플랫폼·클라우드 인수는 각 절 상태를 유지한다.
-- 외부 사본(wiki·ctxbin)은 사용자가 요청할 때 갱신한다.
-- 차단: 없음. 원격 반영과 태그 푸시는 사용자 확인 대기.
+- 커밋: main `fba3e24`(0.9.0). 이 게시 기록은 브랜치 `docs/record-0.9.0-release`의 커밋이며 main 반영은 사용자 결정이다.
+- 차단: 없음.
