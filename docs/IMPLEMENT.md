@@ -3007,6 +3007,8 @@ Files:
 `v0.9.0`을 푸시했다(이전 태그와 같은 형식). Publish to npm run 45312117609가 성공했고 로그에 `+ docatlas@0.9.0`(65파일)과 서명된 provenance가 있다.
 게시 직후 npm 조회는 몇 분 동안 404·latest 0.8.0이었고, 02:26:55Z 게시 시각으로 registry에서 latest 0.9.0·gitHead `fba3e24`·provenance를 확인했다.
 빈 npm 캐시의 `npx docatlas@0.9.0`이 `--version` 0.9.0을 출력하고, 체크리스트 아래 붙은 펜스 기록을 읽고 라벨 메모를 `files-label`로 보고하며 종료 코드 1을 냈다.
+사용자 요청으로 `v0.9.0`에 영문 [GitHub 릴리스](https://github.com/superlucky84/docatlas/releases/tag/v0.9.0)를 Latest로 게시했다.
+0.8.0·0.7.0 노트와 같은 구성(요약·기능·패키징과 업그레이드·검증·링크)이다.
 
 Files:
 - `docs/IMPLEMENT.md` (modified)
@@ -3243,7 +3245,8 @@ npm ci가 받아 둔 잠금파일의 tarball만으로는 새 의존성 트리를
 - 현재 상태(2026-11-24): RQ-38~40을 0.9.0으로 게시했다. PR #6 병합 `fba3e24`, 태그 `v0.9.0`, Publish to npm run 45312117609 성공,
   npm latest 0.9.0·gitHead `fba3e24`·provenance 확인. [작업 절](#기록-형식-완화와-형식-진단--계획), [배포 절](#090-배포--완료).
 - 검증: 로컬 check·Node 253·Chrome 56·설치 통합 8, PR·main 플랫폼 CI 네 조합, 빈 캐시 npx 실행.
-- 다음(선택): GitHub 릴리스 노트 작성, wiki·ctxbin 사본 갱신(kit 1.6.0), 비공개 업무 저장소의 남은 기록 오류 4개 정리(그 저장소의 별도 작업).
+- 릴리스: [GitHub 릴리스 v0.9.0](https://github.com/superlucky84/docatlas/releases/tag/v0.9.0) 게시(Latest).
+- 다음(선택): wiki·ctxbin 사본 갱신(kit 1.6.0), 비공개 업무 저장소의 남은 기록 오류 4개 정리(그 저장소의 별도 작업).
 - 남은 인수: M-42~45 사람 확인, M-45의 실제 designer 세션, 독립 합성 에이전트 확인(선택). 기존 M-39·40, DC-46 최종 UX·DC-49 검토, 플랫폼·클라우드 인수는 각 절 상태를 유지한다.
 - 커밋: main `fba3e24`(0.9.0). 이 게시 기록은 브랜치 `docs/record-0.9.0-release`의 커밋이며 main 반영은 사용자 결정이다.
 - 차단: 없음.
