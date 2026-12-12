@@ -3028,27 +3028,57 @@ Files:
 Refs: RQ-42, RQ-43, DC-64, DC-65, M-47, M-48
 
 진입: 기준 문서 작성 완료. 기준 검증: `npm run check`, `node --test test/agent-kit*.js`.
-- [ ] 두 원본에 범위별 진단과 근거·정리 순서를 반영하고 버전·해시·설치 기대값과 안내를 맞춘다.
+- [x] 두 원본에 범위별 진단과 근거·정리 순서를 반영하고 버전·해시·설치 기대값과 안내를 맞춘다.
 
 종료: 두 원본의 진단과 적용 경계가 일치하고 킷 검사와 관련 테스트가 통과한다.
+
+검증: maintainer 1.2.0, kit 1.7.0. JS 102개·킷 6쌍 검사와 기존 킷 테스트 51/51 통과.
+
+Files:
+- `CHANGELOG.md` (modified)
+- `METHOD.ko.md` (modified)
+- `METHOD.md` (modified)
+- `README.md` (modified)
+- `agent-kit/README.md` (modified)
+- `agent-kit/agents/doc-driven-maintainer-v1.md` (modified)
+- `agent-kit/manifest.json` (modified)
+- `agent-kit/skills/doc-driven-maintainer-v1/SKILL.md` (modified)
+- `test/agent-kit-install.test.js` (modified)
+- `test/agent-kit-plan.test.js` (modified)
+- `test/agent-kit.test.js` (modified)
+- `docs/IMPLEMENT.md` (modified)
 
 ### Test Hardening — 정비자
 
 Refs: RQ-42, RQ-43, DC-64, DC-65, M-47, M-48, M-49
 
 진입: 원본과 버전 갱신. 기준 검증: 기존 킷 테스트 및 M-37·38.
-- [ ] 이전 버전 보호 회귀 검사를 추가하고 누락·취소·후속 문서와 구조 진단 사례를 대조한다.
+- [x] 이전 버전 보호 회귀 검사를 추가하고 누락·취소·후속 문서와 구조 진단 사례를 대조한다.
 
 종료: `npm test` 통과. 지침 대조와 실제 세션의 결과를 구분한다.
+
+검증: Linux / Node 24.19.0에서 256/256 통과. M-47·48은 임시 저장소 대조까지 진행했다.
+
+Files:
+- `test/agent-kit.test.js` (modified)
+- `docs/MANUAL_TEST_CHECKLIST.md` (modified)
+- `docs/IMPLEMENT.md` (modified)
 
 ### Integration Test — 정비자
 
 Refs: RQ-42, RQ-43, DC-64, DC-65, M-49
 
 진입: 회귀 검사 통과. 기준 검증: 기존 F-09 패키지 설치.
-- [ ] 패키지에서 선택 설치한 스킬과 룰을 확인하고 `npm pack --dry-run`, 구현 기록 검사를 실행한다.
+- [x] 패키지에서 선택 설치한 스킬과 룰을 확인하고 `npm pack --dry-run`, 구현 기록 검사를 실행한다.
 
 종료: `node --test test/integration/agent-kit.test.js` 통과, 설치 정책과 원본 일치, 미검증 범위를 인계한다.
+
+검증: F-09 1/1, pack dry-run 65파일. 같은 환경에서 v0.10.0과 비교한 압축 크기는 111,084 → 113,394바이트다. bin/은 156바이트로 동일하다.
+
+Files:
+- `test/integration/agent-kit.test.js` (modified)
+- `docs/MANUAL_TEST_CHECKLIST.md` (modified)
+- `docs/IMPLEMENT.md` (modified)
 
 ## Antigravity 클라이언트 설치 지원 — 계획
 
@@ -3395,5 +3425,6 @@ npm ci가 받아 둔 잠금파일의 tarball만으로는 새 의존성 트리를
 이 프로젝트의 현재 인계는 이 블록 하나다. 이전 내용은 git 이력에 남는다.
 2026-10-28 이전의 인계와 검증 기록은 [인계 이력](./handoff/HISTORY.md#구현-계획에서-옮긴-기록)에 있다.
 
-- 현재 작업(2026-12-12): [정비자의 서비스 이력과 문서 구조 진단](#정비자의-서비스-이력과-문서-구조-진단). 시작 커밋 `8f7f046`.
-- 완료: 기준 문서와 검증 계획 작성. 다음: 스킬·룰 갱신과 검증. 차단 없음.
+- 현재 작업(2026-12-12): [정비자의 서비스 이력과 문서 구조 진단](#정비자의-서비스-이력과-문서-구조-진단). 계획 커밋 `626ce18`, 시작점 `8f7f046`.
+- 완료: 두 원본과 안내, 호환 해시, 킷 및 설치 검증. npm 배포 버전은 유지한다.
+- 다음: M-47·48의 별도 클라이언트 인수와 선택 적용 확인. 차단 없음.

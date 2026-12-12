@@ -7,6 +7,10 @@ Agent skill and rule versions are tracked separately in
 
 ## Unreleased
 
+- The optional documentation maintainer now maps features to their entry documents and
+  checks Git history and available PRs for changes that current guides may have missed.
+  It recommends a cleanup order and still edits only the documents you request.
+
 ## 0.10.0 — 2026-11-25
 
 - `docatlas agents install` and `docatlas agents help` now support Antigravity (`--target antigravity`

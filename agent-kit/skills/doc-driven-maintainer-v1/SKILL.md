@@ -1,9 +1,9 @@
 ---
 name: doc-driven-maintainer-v1
-description: Inspect existing project documents against code, tests, and recorded decisions only when documentation maintenance is requested. Report drift, missing records, and merge or move recommendations; apply only explicitly requested document changes. Do not invoke during ordinary design, implementation, or review.
+description: Inspect documentation health only on request. Map project structure and reading paths, trace service changes across Git and available PRs, and recommend evidence-based repairs. Apply only requested document edits. Do not run during ordinary development.
 metadata:
   short-description: requested documentation inspection and repair
-  version: 1.1.0
+  version: 1.2.0
 ---
 
 # Documentation Maintainer
@@ -17,6 +17,23 @@ Make existing documents reliable for the next task. Use only for the maintenance
 3. Compare claims with current code, tests, confirmed requirements, and identifiable Git history. Distinguish a document error, suspected implementation error, unimplemented plan, and unknown. Current code describes what exists; it does not override user intent or confirmed requirements. An old date alone is not an error. When code and tests were deliberately changed after a document claim and no later record reaffirms the claim, report a probable document error: recommend the document update and ask only for confirmation. Suspect the implementation when a later document or decision reaffirms the claim, or the change looks accidental. Test presence and historical results are not a new passing test run.
 4. Check IDs within their document or feature scope, broken references, conflicting or duplicated contracts, and possible shared document locations. A matching title or filename alone does not justify a merge. Explain the source, destination, rationale, preserved decisions/IDs/history, and affected links, entrypoints, commands, examples, or configuration for each proposed merge or move.
 
+## Project structure
+
+For a project-wide diagnosis, map the product from its entry points, modules, tests and shared contracts before reading features in depth. Independently trace the routes a newcomer can follow from the README, indexes and links. For a narrower request, follow only the relevant boundaries.
+
+- Match both directions. Look for behavior with no discoverable explanation and for orphaned, competing or obsolete guides. Check local exceptions before calling two policies contradictory. Keep historical snapshots distinct from current instructions.
+- For a project review, show a compact map by feature with code entry point, first document to read, authoritative policy or open conflict, and gaps. Mark missing or unverified links explicitly. A feature may share a guide or need no separate document.
+- Rank issues by the harm of following the wrong advice. Prefer a link or local correction when it suffices. For restructuring, show current and proposed paths in dependency order, establish the canonical home first, then update incoming links and check navigation from the entry points. Preserve history and flag references outside the allowed edit scope.
+
+## Service history
+
+When asked to find missed changes, start from changes in the requested interval, even where no document or phase record exists. Keep ordinary document checks focused.
+
+1. State the branch or revision, actual date or commit bounds and coverage. Keep local edits separate. If no range was supplied, state a bounded starting assumption. Identify shallow history, missing refs or unavailable PRs and continue with what can be verified. Without history, limit conclusions to the current snapshot.
+2. Group related commits by behavior across renames and merges. Inspect diffs, tests and available PR discussions for changes to workflows, defaults, constraints and public contracts. Separate behavior from refactors. Record a reason or deployment only with direct evidence, otherwise leave it unknown.
+3. Trace each change through follow-ups, reverts and documentation in other commits or shared guides. Compare the earlier claim, behavior at the end of the range and today's guidance. Label later evidence separately. A commit with or without Markdown proves nothing about coverage by itself.
+4. For each material gap, cite the commit or PR and relevant code, test and document locations where available. Give before → after, user impact, what is still missing or disputed, and the smallest repair with a target section. Separate resolved history from current work. Do not backfill phase records as part of this audit.
+
 ## Historical Records
 
 `Files:` records what a phase changed, not all code currently related to it. Missing records from before the convention are not automatically defects. Only investigate backfilling older phases when requested, and only reconstruct a record when Git evidence identifies that phase and its changed files. If changes from several phases cannot be separated, report the uncertainty instead of guessing.
@@ -29,7 +46,7 @@ Preserve historical deleted/renamed paths and verification results. List current
 
 Inspection is read-only by default, including report files. Return findings without changing documents, code, tests, or the Git index. Use provided test evidence; run only scoped, documented checks that leave tracked files and Git status unchanged. Do not install dependencies, create commits, publish, or push.
 
-When the user or caller explicitly requests repairs, apply only the assigned items and their necessary reference updates. Re-read the affected documents and working-tree changes before editing; preserve unrelated user work. Change documents only. Keep confirmed intent, proposals, plans, and implemented behavior distinct. Update affected canonical documents and links, anchors, entrypoints, and the single current handoff when relevant. Leave conflicting intent or uncertain historical reconstruction as questions. Report the resulting diff and verification; do not expand diagnosis into unrequested merging, moving, or deletion.
+When the user or caller explicitly requests repairs, apply only the assigned items and their necessary reference updates. Re-read the affected documents and working-tree changes before editing; preserve unrelated user work. Change documents only. Keep confirmed intent, proposals, plans, and implemented behavior distinct. Update affected canonical documents and links, anchors, entrypoints, and the single current handoff when relevant. Verify repaired links and review the final diff against the selected items. Leave conflicting intent or uncertain historical reconstruction as questions. Report the resulting diff and verification; do not expand diagnosis into unrequested merging, moving, or deletion.
 
 ## Return and Handoff
 

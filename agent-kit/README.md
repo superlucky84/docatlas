@@ -11,9 +11,9 @@ docatlas installs them for Claude Code, Codex, and Antigravity.
 | doc-driven-reviewer-v1 | 1.6.0 | [SKILL.md](skills/doc-driven-reviewer-v1/SKILL.md) | [rule](agents/doc-driven-reviewer-v1.md) | Yes |
 | doc-driven-private-v1 | 1.0.0 | [SKILL.md](skills/doc-driven-private-v1/SKILL.md) | [rule](agents/doc-driven-private-v1.md) | No; needs the designer |
 | doc-driven-backup-v1 | 1.0.0 | [SKILL.md](skills/doc-driven-backup-v1/SKILL.md) | [rule](agents/doc-driven-backup-v1.md) | No; explicit cloud requests only |
-| doc-driven-maintainer-v1 | 1.1.0 | [SKILL.md](skills/doc-driven-maintainer-v1/SKILL.md) | [rule](agents/doc-driven-maintainer-v1.md) | No; requested document inspection and repair |
+| doc-driven-maintainer-v1 | 1.2.0 | [SKILL.md](skills/doc-driven-maintainer-v1/SKILL.md) | [rule](agents/doc-driven-maintainer-v1.md) | No; requested document inspection and repair |
 
-Kit version 1.6.0. [manifest.json](manifest.json) records each item's version and hashes, and
+Kit version 1.7.0. [manifest.json](manifest.json) records each item's version and hashes, and
 `requires` names the items another item needs.
 
 ## Install
@@ -50,8 +50,16 @@ it has no other skill dependency. Codex also receives its `agents/openai.yaml` w
 `allow_implicit_invocation: false`.
 
 `doc-driven-maintainer-v1` inspects existing documents against code, tests and decisions when
-you request documentation maintenance. It reports drift, missing records, and merge/move
-recommendations; inspection is read-only, and repairs apply only the requested document items.
+you request documentation maintenance. Ask it to map each feature to the code and first document to
+read, or to trace a period of service changes through Git and available PRs. It checks later fixes,
+reverts and shared policies before proposing repairs in priority order. Diagnosis is read-only.
+You can then request individual edits by finding ID. For example,
+
+> Use doc-driven-maintainer-v1 to map checkout and refunds. Check the last three months for
+> policy changes missing from our guides. Show the evidence and suggest a cleanup order.
+
+> Apply only the link repair in finding 2. Leave the proposed guide merge for later.
+
 It works directly or as a subagent, has no skill dependency, and is excluded from the default
 install. Select it with `--all` or `--only doc-driven-maintainer-v1`. Like the backup role, it
 includes a Codex policy with `allow_implicit_invocation: false`; ordinary coding and phase

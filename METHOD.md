@@ -250,6 +250,11 @@ and applies only requested document repairs. It preserves historical records and
 document errors from implementation errors or unfinished plans. Install it with `--all` or
 `--only doc-driven-maintainer-v1`; it is optional and does not run during ordinary development.
 
+For a project review, ask where to start reading for each feature and which competing policies
+need attention first. For a history review, specify a period or commit range. The maintainer
+checks behavior against later corrections, reversions and shared documentation, even without
+phase records. It reports gaps in the available evidence.
+
 Documents grow with the project, and not all of them keep paying off. A document for every
 small change buries the ones that matter, so small fixes can go without one (see
 [Apply it to a project](#apply-it-to-a-project)).

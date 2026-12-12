@@ -77,7 +77,7 @@ You need Node.js 22+ and npm.
 | `doc-driven-reviewer-v1` | Reviews uncommitted changes read-only and returns a severity-ranked report |
 | `doc-driven-private-v1` | Keeps documents only you see in `.docatlas/private/`, written like the designer's, with backups |
 | `doc-driven-backup-v1` | Helps with requested cloud backup and restore of private documents, with names, tags and path selection |
-| `doc-driven-maintainer-v1` | Inspects existing documents against code and decisions; recommends repairs, merges and moves, applying only requested document changes |
+| `doc-driven-maintainer-v1` | Maps features to their guides, traces undocumented changes through Git and available PRs, and applies only requested document repairs |
 
 The first three are installed by default. The private documents skill needs the designer and is
 installed with `--all`. The optional backup role has no skill dependency and runs only when
