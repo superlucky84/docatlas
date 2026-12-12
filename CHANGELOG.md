@@ -7,6 +7,8 @@ Agent skill and rule versions are tracked separately in
 
 ## Unreleased
 
+## 0.11.0 — 2026-12-12
+
 - The optional documentation maintainer now maps features to their entry documents and
   checks Git history and available PRs for changes that current guides may have missed.
   It recommends a cleanup order and still edits only the documents you request.
