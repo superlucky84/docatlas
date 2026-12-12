@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "kitVersion": "1.6.0",
+  "kitVersion": "1.7.1",
   "items": [
     {
       "name": "doc-driven-designer-v1",
@@ -315,17 +315,59 @@
     },
     {
       "name": "doc-driven-maintainer-v1",
-      "version": "1.1.0",
+      "version": "1.2.1",
       "default": false,
       "skill": {
         "path": "skills/doc-driven-maintainer-v1/SKILL.md",
-        "sha256": "31cc8143171da0109fbe2b4aaa7c3058b4aa6cd7e26f19414e3d6178b07e567a"
+        "sha256": "1a320a1bf7920036a6076aeb6e53c89fae23e96b2650aefb866bb2578b3d60ae"
       },
       "agent": {
         "path": "agents/doc-driven-maintainer-v1.md",
-        "sha256": "9d548ade4f79a5fd3a36541dbe58ad08d7bdd48e3f27cd485c8c2f2cea20da50"
+        "sha256": "90a7329185a3cb0c73efffb56295c5f470d6c2c545a9d79599c262d4dd1dc831"
       },
       "previous": [
+        {
+          "version": "1.2.0",
+          "kind": "codex-agent",
+          "part": "file",
+          "sha256": "b1b745265b6ff44e6f3e6cc426d99053850ade39a934d42c7cc733241bac5cbb",
+          "source": "docatlas agent kit 1.7.0 (PR #7, 75656ef)"
+        },
+        {
+          "version": "1.2.0",
+          "kind": "agent",
+          "part": "file",
+          "sha256": "efdbe43ef2cbc3c393222ce150cb2590a87a0e515ca757f5aa29e0724fc0ffa9",
+          "source": "docatlas agent kit 1.7.0 (PR #7, 75656ef)"
+        },
+        {
+          "version": "1.2.0",
+          "kind": "skill",
+          "part": "file",
+          "sha256": "ce70eb3af1fea7ffb1b468ce4e8ccfa57033aed21f1635ca7fc85a975b21a9ea",
+          "source": "docatlas agent kit 1.7.0 (PR #7, 75656ef)"
+        },
+        {
+          "version": "1.1.0",
+          "kind": "codex-agent",
+          "part": "file",
+          "sha256": "b3eacd414b3a52205697bd082de2b7d89cbd9fb10d852c3e2acf97d806b5c804",
+          "source": "docatlas agent kit 1.6.0 (docatlas 0.9.0 to 0.10.0)"
+        },
+        {
+          "version": "1.1.0",
+          "kind": "agent",
+          "part": "file",
+          "sha256": "9d548ade4f79a5fd3a36541dbe58ad08d7bdd48e3f27cd485c8c2f2cea20da50",
+          "source": "docatlas agent kit 1.6.0 (docatlas 0.9.0 to 0.10.0)"
+        },
+        {
+          "version": "1.1.0",
+          "kind": "skill",
+          "part": "file",
+          "sha256": "31cc8143171da0109fbe2b4aaa7c3058b4aa6cd7e26f19414e3d6178b07e567a",
+          "source": "docatlas agent kit 1.6.0 (docatlas 0.9.0 to 0.10.0)"
+        },
         {
           "version": "1.0.0",
           "kind": "codex-agent",

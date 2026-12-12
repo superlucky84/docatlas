@@ -1,11 +1,12 @@
 # docatlas 구현 계획
 
-문서 기준: 2026-11-25.
+문서 기준: 2026-12-12.
 [요구사항](./REQUIREMENTS.md) · [설계](./DESIGN.md) · [수동 검증](./MANUAL_TEST_CHECKLIST.md)
 
 ## 현재 상태와 작업 순서
 
-- 현재 작업(2026-11-25): RQ-41 Antigravity 클라이언트 설치 지원(DC-63, M-46)과 0.10.0 배포 준비 완료.
+- 현재 작업(2026-12-12): [정비자의 서비스 이력과 문서 구조 진단](#정비자의-서비스-이력과-문서-구조-진단).
+- 이전 작업(2026-11-25): RQ-41 Antigravity 클라이언트 설치 지원(DC-63, M-46)과 0.10.0 배포 준비 완료.
   [작업 절](#antigravity-클라이언트-설치-지원--계획).
 - 이전 작업(2026-11-24): RQ-38~40 기록 형식 완화·형식 진단·스킬 힌트. 1~3단계·Test Hardening·Integration Test 자동 검증과 리뷰 반영 완료. 구현 커밋 `491e02d`, PR #6 병합(`fba3e24`).
   [작업 절](#기록-형식-완화와-형식-진단--계획).
@@ -3003,6 +3004,112 @@ Files:
 - `docs/DESIGN.md` (modified)
 - `docs/IMPLEMENT.md` (modified)
 
+## 정비자의 서비스 이력과 문서 구조 진단
+
+시작점은 main `8f7f046`(v0.10.0), 작업 트리 변경 없음. 2026-12-12 사용자 요청으로 기존 선택 역할을 확장한다.
+
+### 기준 문서 작성
+
+Refs: RQ-42, RQ-43, DC-64, DC-65, M-47, M-48, M-49
+
+- [x] 기존 DC-53~55, DC-58과 스킬·룰을 대조하고 이력·구조 진단 및 인수 기준을 네 문서에 연결한다.
+
+기준 검증: `node bin/docatlas.js check docs/IMPLEMENT.md` 오류·경고 0, `npm run check` 통과, kit 테스트 51/51.
+종료: 변경 범위와 진단·선택 적용 경계가 네 문서에서 일치한다.
+
+Files:
+- `docs/REQUIREMENTS.md` (modified)
+- `docs/DESIGN.md` (modified)
+- `docs/IMPLEMENT.md` (modified)
+- `docs/MANUAL_TEST_CHECKLIST.md` (modified)
+
+### 정비자 스킬과 룰
+
+Refs: RQ-42, RQ-43, DC-64, DC-65, M-47, M-48
+
+진입: 기준 문서 작성 완료. 기준 검증: `npm run check`, `node --test test/agent-kit*.js`.
+- [x] 두 원본에 범위별 진단과 근거·정리 순서를 반영하고 버전·해시·설치 기대값과 안내를 맞춘다.
+
+종료: 두 원본의 진단과 적용 경계가 일치하고 킷 검사와 관련 테스트가 통과한다.
+
+검증: maintainer 1.2.0, kit 1.7.0. JS 102개·킷 6쌍 검사와 기존 킷 테스트 51/51 통과.
+
+Files:
+- `CHANGELOG.md` (modified)
+- `METHOD.ko.md` (modified)
+- `METHOD.md` (modified)
+- `README.md` (modified)
+- `agent-kit/README.md` (modified)
+- `agent-kit/agents/doc-driven-maintainer-v1.md` (modified)
+- `agent-kit/manifest.json` (modified)
+- `agent-kit/skills/doc-driven-maintainer-v1/SKILL.md` (modified)
+- `test/agent-kit-install.test.js` (modified)
+- `test/agent-kit-plan.test.js` (modified)
+- `test/agent-kit.test.js` (modified)
+- `docs/IMPLEMENT.md` (modified)
+
+### Test Hardening — 정비자
+
+Refs: RQ-42, RQ-43, DC-64, DC-65, M-47, M-48, M-49
+
+진입: 원본과 버전 갱신. 기준 검증: 기존 킷 테스트 및 M-37·38.
+- [x] 이전 버전 보호 회귀 검사를 추가하고 누락·취소·후속 문서와 구조 진단 사례를 대조한다.
+
+종료: `npm test` 통과. 지침 대조와 실제 세션의 결과를 구분한다.
+
+검증: Linux / Node 24.19.0에서 256/256 통과. M-47·48은 임시 저장소 대조까지 진행했다.
+
+Files:
+- `test/agent-kit.test.js` (modified)
+- `docs/MANUAL_TEST_CHECKLIST.md` (modified)
+- `docs/IMPLEMENT.md` (modified)
+
+### Integration Test — 정비자
+
+Refs: RQ-42, RQ-43, DC-64, DC-65, M-49
+
+진입: 회귀 검사 통과. 기준 검증: 기존 F-09 패키지 설치.
+- [x] 패키지에서 선택 설치한 스킬과 룰을 확인하고 `npm pack --dry-run`, 구현 기록 검사를 실행한다.
+
+종료: `node --test test/integration/agent-kit.test.js` 통과, 설치 정책과 원본 일치, 미검증 범위를 인계한다.
+
+검증: F-09 1/1, pack dry-run 65파일. 같은 환경에서 v0.10.0과 비교한 압축 크기는 111,084 → 113,394바이트다. bin/은 156바이트로 동일하다.
+
+Files:
+- `test/integration/agent-kit.test.js` (modified)
+- `docs/MANUAL_TEST_CHECKLIST.md` (modified)
+- `docs/IMPLEMENT.md` (modified)
+
+### PR #7 리뷰 후속 — 정비자
+
+Refs: RQ-42, RQ-43, DC-66, M-50
+
+진입: `75656ef`에서 작업 트리 변경 없음, 킷 검사와 구현 기록 검사 통과.
+- [x] 스킬·단독 룰의 조사 순서와 보고 형식을 맞추고 한국어와 일치하도록 영어 예시와 킷 등록을 갱신한다.
+- [x] Test Hardening — 기존 해시 보존 검사와 전체 테스트를 실행한다.
+- [x] Integration Test — F-09에서 패키지 설치본을 확인하고 기록을 검사한다.
+
+종료: `npm run check`, `npm test`, F-09, `npm pack --dry-run`, `docatlas check` 통과. 실제 세션 결과는 버전별로 구분한다.
+
+검증: Linux / Node 24에서 전체 256/256, F-09 1/1, 킷 1.7.1 검사와 pack dry-run(65파일) 통과.
+킷 1.6.0과 1.7.0의 원본으로 각각 세 클라이언트에서 미등록 사본 6개를 식별했고 직접 수정한 Codex 룰은 보존했다.
+두 원본의 조사 순서, 이력 선별 기준, 보고 항목과 ID 규칙을 대조했다. 독립 실행 검증은 M-50에 남겼다.
+
+Files:
+- `METHOD.md` (modified)
+- `agent-kit/README.md` (modified)
+- `agent-kit/agents/doc-driven-maintainer-v1.md` (modified)
+- `agent-kit/manifest.json` (modified)
+- `agent-kit/skills/doc-driven-maintainer-v1/SKILL.md` (modified)
+- `docs/DESIGN.md` (modified)
+- `docs/IMPLEMENT.md` (modified)
+- `docs/MANUAL_TEST_CHECKLIST.md` (modified)
+- `docs/REQUIREMENTS.md` (modified)
+- `test/agent-kit-install.test.js` (modified)
+- `test/agent-kit-plan.test.js` (modified)
+- `test/agent-kit.test.js` (modified)
+- `test/integration/agent-kit.test.js` (modified)
+
 ## Antigravity 클라이언트 설치 지원 — 계획
 
 Refs: RQ-41, DC-63, M-46
@@ -3348,9 +3455,6 @@ npm ci가 받아 둔 잠금파일의 tarball만으로는 새 의존성 트리를
 이 프로젝트의 현재 인계는 이 블록 하나다. 이전 내용은 git 이력에 남는다.
 2026-10-28 이전의 인계와 검증 기록은 [인계 이력](./handoff/HISTORY.md#구현-계획에서-옮긴-기록)에 있다.
 
-- 현재 작업(2026-11-25): RQ-41 Antigravity 클라이언트 설치 지원(DC-63, M-46)과 0.10.0 배포 준비. 시작 커밋 `fba3e24`(main), 현재 변경은 미커밋.
-  [작업 절](#antigravity-클라이언트-설치-지원--계획).
-- 완료: 기준 문서 4종(RQ-41, DC-63, 구현 단계, M-46), 1단계(`src/agent-kit/` 판정·적용·명령·도움말), Test Hardening, Integration Test(F-09·platform)와 안내 문서(`agent-kit/README.md`, `README.md`, `METHOD.md`, `METHOD.ko.md`, `CHANGELOG.md`), `doc-driven-reviewer-v1` 리뷰(`APPROVE`), 사용자 실제 환경 `agents install --all` 및 Antigravity 세션 6종 스킬·서브에이전트 발견 확인(M-46 통과), `0.10.0` 버전 준비.
-- 검증: `npm run check`(102 JS·kit 1.6.0), `npm test` 255/255, `npm run test:platform` 73/73, `test/integration/agent-kit.test.js` 1/1, `npm pack --dry-run` `docatlas@0.10.0` 65파일, `docatlas check docs/IMPLEMENT.md` 오류 0·경고 0.
-- 다음: 커밋 및 main 반영 → main 플랫폼 CI 통과 → `v0.10.0` 태그 푸시(Publish to npm).
-- 차단: 없음.
+- 현재 작업(2026-12-12): [정비자 PR #7 리뷰 후속](#pr-7-리뷰-후속--정비자). 리뷰 기준 커밋 `75656ef`.
+- 완료: DC-66 반영, maintainer 1.2.1과 kit 1.7.1의 호환·설치·회귀 검사. npm 배포 버전은 유지한다.
+- 다음: M-47·48의 기존 룰 검증과 구분해 M-50을 실제 클라이언트에서 확인한다. 차단 없음.

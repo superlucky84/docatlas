@@ -118,8 +118,17 @@ test('F-09: a packaged install manages agent skills globally and per project wit
   const maintenanceSkill = '.agents/skills/doc-driven-maintainer-v1/';
   assert.equal(await fs.readFile(path.join(maintainerHome, maintenanceSkill, 'agents/openai.yaml'), 'utf8'),
     'policy:\n  allow_implicit_invocation: false\n');
-  assert.match(await fs.readFile(path.join(maintainerHome, '.codex/agents/doc-driven-maintainer-v1.toml'), 'utf8'),
-    /^name = "doc-driven-maintainer-v1"\n/);
+  const sourceSkill = await fs.readFile(path.join(repository, 'agent-kit/skills/doc-driven-maintainer-v1/SKILL.md'), 'utf8');
+  const sourceRule = await fs.readFile(path.join(repository, 'agent-kit/agents/doc-driven-maintainer-v1.md'), 'utf8');
+  for (const directory of [maintenanceSkill, '.claude/skills/doc-driven-maintainer-v1']) {
+    assert.equal(await fs.readFile(path.join(maintainerHome, directory, 'SKILL.md'), 'utf8'), sourceSkill);
+  }
+  assert.equal(await fs.readFile(path.join(maintainerHome, '.claude/agents/doc-driven-maintainer-v1.md'), 'utf8'), sourceRule);
+  const codexRule = await fs.readFile(path.join(maintainerHome, '.codex/agents/doc-driven-maintainer-v1.toml'), 'utf8');
+  assert.match(codexRule, /^name = "doc-driven-maintainer-v1"\n/);
+  for (const section of ['## Project structure', '## Service history', '## Return and Handoff', '**Feature map**']) {
+    assert.ok(sourceSkill.includes(section) && sourceRule.includes(section) && codexRule.includes(section), section);
+  }
   await assert.rejects(fs.access(path.join(maintainerHome, '.agents/skills', DESIGNER)), { code: 'ENOENT' });
   assert.equal(lines((await maintenance([])).stdout).filter(line => line[0] === 'unchanged').length, 5);
 
