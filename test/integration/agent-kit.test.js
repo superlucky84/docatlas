@@ -126,8 +126,8 @@ test('F-09: a packaged install manages agent skills globally and per project wit
   assert.equal(await fs.readFile(path.join(maintainerHome, '.claude/agents/doc-driven-maintainer-v1.md'), 'utf8'), sourceRule);
   const codexRule = await fs.readFile(path.join(maintainerHome, '.codex/agents/doc-driven-maintainer-v1.toml'), 'utf8');
   assert.match(codexRule, /^name = "doc-driven-maintainer-v1"\n/);
-  for (const heading of ['## Project structure', '## Service history']) {
-    assert.ok(sourceSkill.includes(heading) && sourceRule.includes(heading) && codexRule.includes(heading), heading);
+  for (const section of ['## Project structure', '## Service history', '## Return and Handoff', '**Feature map**']) {
+    assert.ok(sourceSkill.includes(section) && sourceRule.includes(section) && codexRule.includes(section), section);
   }
   await assert.rejects(fs.access(path.join(maintainerHome, '.agents/skills', DESIGNER)), { code: 'ENOENT' });
   assert.equal(lines((await maintenance([])).stdout).filter(line => line[0] === 'unchanged').length, 5);

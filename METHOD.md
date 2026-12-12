@@ -255,6 +255,9 @@ need attention first. For a history review, specify a period or commit range. Th
 checks behavior against later corrections, reversions and shared documentation, even without
 phase records. It reports gaps in the available evidence.
 
+> Use doc-driven-maintainer-v1 to map each feature to its starting document. Check the last
+> three months for policy changes missing from the guides. Show just the evidence and cleanup order.
+
 Documents grow with the project, and not all of them keep paying off. A document for every
 small change buries the ones that matter, so small fixes can go without one (see
 [Apply it to a project](#apply-it-to-a-project)).

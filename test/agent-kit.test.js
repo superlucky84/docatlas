@@ -91,7 +91,7 @@ test('kit upgrades retain the skill, rule and rendered Codex agent hashes publis
   const { manifest } = await checkAgentKit(repositoryKit);
   const versions = Object.fromEntries(manifest.items.map(item => [item.name, item.version]));
   assert.deepEqual([versions['doc-driven-designer-v1'], versions['doc-driven-implementer-v1'],
-    versions['doc-driven-reviewer-v1'], versions['doc-driven-maintainer-v1']], ['1.4.0', '1.4.0', '1.6.0', '1.2.0']);
+    versions['doc-driven-reviewer-v1'], versions['doc-driven-maintainer-v1']], ['1.4.0', '1.4.0', '1.6.0', '1.2.1']);
   for (const [name, version, hashes] of [
     ['doc-driven-designer-v1', '1.3.1', [
       ['agent', 'file', 'a885db63a9042427c520e08204238074b2933786157327f59647f9c544f04833'],
@@ -126,7 +126,7 @@ test('kit upgrades retain the skill, rule and rendered Codex agent hashes publis
   ]);
 });
 
-test('the maintainer recognizes unrecorded copies from kit 1.6.0 across all three clients', async () => {
+test('the maintainer recognizes unrecorded copies from kits 1.6.0 and 1.7.0 across all three clients', async () => {
   const { manifest } = await checkAgentKit(repositoryKit);
   const item = manifest.items.find(candidate => candidate.name === 'doc-driven-maintainer-v1');
   assert.deepEqual(item.previous.filter(entry => entry.version === '1.1.0')
@@ -134,6 +134,12 @@ test('the maintainer recognizes unrecorded copies from kit 1.6.0 across all thre
     ['agent', 'file', '9d548ade4f79a5fd3a36541dbe58ad08d7bdd48e3f27cd485c8c2f2cea20da50'],
     ['codex-agent', 'file', 'b3eacd414b3a52205697bd082de2b7d89cbd9fb10d852c3e2acf97d806b5c804'],
     ['skill', 'file', '31cc8143171da0109fbe2b4aaa7c3058b4aa6cd7e26f19414e3d6178b07e567a']
+  ]);
+  assert.deepEqual(item.previous.filter(entry => entry.version === '1.2.0')
+    .map(entry => [entry.kind, entry.part, entry.sha256]).sort(), [
+    ['agent', 'file', 'efdbe43ef2cbc3c393222ce150cb2590a87a0e515ca757f5aa29e0724fc0ffa9'],
+    ['codex-agent', 'file', 'b1b745265b6ff44e6f3e6cc426d99053850ade39a934d42c7cc733241bac5cbb'],
+    ['skill', 'file', 'ce70eb3af1fea7ffb1b468ce4e8ccfa57033aed21f1635ca7fc85a975b21a9ea']
   ]);
 });
 

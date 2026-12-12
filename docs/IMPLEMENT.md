@@ -3080,6 +3080,36 @@ Files:
 - `docs/MANUAL_TEST_CHECKLIST.md` (modified)
 - `docs/IMPLEMENT.md` (modified)
 
+### PR #7 리뷰 후속 — 정비자
+
+Refs: RQ-42, RQ-43, DC-66, M-50
+
+진입: `75656ef`에서 작업 트리 변경 없음, 킷 검사와 구현 기록 검사 통과.
+- [x] 스킬·단독 룰의 조사 순서와 보고 형식을 맞추고 한국어와 일치하도록 영어 예시와 킷 등록을 갱신한다.
+- [x] Test Hardening — 기존 해시 보존 검사와 전체 테스트를 실행한다.
+- [x] Integration Test — F-09에서 패키지 설치본을 확인하고 기록을 검사한다.
+
+종료: `npm run check`, `npm test`, F-09, `npm pack --dry-run`, `docatlas check` 통과. 실제 세션 결과는 버전별로 구분한다.
+
+검증: Linux / Node 24에서 전체 256/256, F-09 1/1, 킷 1.7.1 검사와 pack dry-run(65파일) 통과.
+킷 1.6.0과 1.7.0의 원본으로 각각 세 클라이언트에서 미등록 사본 6개를 식별했고 직접 수정한 Codex 룰은 보존했다.
+두 원본의 조사 순서, 이력 선별 기준, 보고 항목과 ID 규칙을 대조했다. 독립 실행 검증은 M-50에 남겼다.
+
+Files:
+- `METHOD.md` (modified)
+- `agent-kit/README.md` (modified)
+- `agent-kit/agents/doc-driven-maintainer-v1.md` (modified)
+- `agent-kit/manifest.json` (modified)
+- `agent-kit/skills/doc-driven-maintainer-v1/SKILL.md` (modified)
+- `docs/DESIGN.md` (modified)
+- `docs/IMPLEMENT.md` (modified)
+- `docs/MANUAL_TEST_CHECKLIST.md` (modified)
+- `docs/REQUIREMENTS.md` (modified)
+- `test/agent-kit-install.test.js` (modified)
+- `test/agent-kit-plan.test.js` (modified)
+- `test/agent-kit.test.js` (modified)
+- `test/integration/agent-kit.test.js` (modified)
+
 ## Antigravity 클라이언트 설치 지원 — 계획
 
 Refs: RQ-41, DC-63, M-46
@@ -3425,6 +3455,6 @@ npm ci가 받아 둔 잠금파일의 tarball만으로는 새 의존성 트리를
 이 프로젝트의 현재 인계는 이 블록 하나다. 이전 내용은 git 이력에 남는다.
 2026-10-28 이전의 인계와 검증 기록은 [인계 이력](./handoff/HISTORY.md#구현-계획에서-옮긴-기록)에 있다.
 
-- 현재 작업(2026-12-12): [정비자의 서비스 이력과 문서 구조 진단](#정비자의-서비스-이력과-문서-구조-진단). 구현 커밋 `47803c8`, 계획 `626ce18`, 시작점 `8f7f046`.
-- 완료: 두 원본과 안내, 호환 해시, 킷 및 설치 검증. reviewer 스킬 검토 결과 APPROVE. npm 배포 버전은 유지한다.
-- 다음: M-47·48의 별도 클라이언트 인수와 선택 적용 확인. 차단 없음.
+- 현재 작업(2026-12-12): [정비자 PR #7 리뷰 후속](#pr-7-리뷰-후속--정비자). 리뷰 기준 커밋 `75656ef`.
+- 완료: DC-66 반영, maintainer 1.2.1과 kit 1.7.1의 호환·설치·회귀 검사. npm 배포 버전은 유지한다.
+- 다음: M-47·48의 기존 룰 검증과 구분해 M-50을 실제 클라이언트에서 확인한다. 차단 없음.
