@@ -42,7 +42,7 @@ records as search hints, and also search the document text when finding related 
 - Introduce behavior tests with the document scanner and other functional modules.
 - Use synthetic, redistributable fixtures for examples and tests.
 - Preserve the target project's original documents and resolve links relative to them.
-- Prefer locally installed skills. Use ctxbin only when the user explicitly requests it.
+- Prefer locally installed skills. Do not run ctxbin skill/agent sync or update remote ctxbin copies unless explicitly requested; other user-level ctxbin rules (e.g. branch tracking) are unaffected.
 
 ## Agent kit
 
