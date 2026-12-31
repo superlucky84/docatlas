@@ -7,6 +7,12 @@ Agent skill and rule versions are tracked separately in
 
 ## Unreleased
 
+## 0.11.1 — 2026-12-31
+
+- Agent kit 1.7.2 (`doc-driven-implementer-v1` 1.4.1): narrow the `ctxbin` restriction to
+  `ctxbin ctx save` and `ctxbin` skill/agent sync, respecting caller, user, or project/user
+  instructions so user-level `ctxbin` rules such as branch tracking are not blocked.
+
 ## 0.11.0 — 2026-12-12
 
 - The optional documentation maintainer now maps features to their entry documents and

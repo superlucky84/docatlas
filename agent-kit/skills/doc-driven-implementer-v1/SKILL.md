@@ -3,7 +3,7 @@ name: doc-driven-implementer-v1
 description: Use only when the user explicitly asks to use doc-driven-implementer. Implements an existing IMPLEMENT.md plan phase by phase with completion gates, test evidence, and doc/handoff synchronization.
 metadata:
   short-description: phase-driven implementer
-  version: 1.4.0
+  version: 1.4.1
 ---
 
 # Doc-Driven Implementer Playbook
@@ -60,7 +60,7 @@ If sources conflict, stop and resolve the conflict explicitly with the user.
   - `Latest commit` (`not committed yet` allowed)
 
 ### 6) Context Save (Optional)
-- Save branch context with `ctxbin ctx save` only when the user or project instructions ask for it, using sections `summary`, `decisions`, `open`, `next`, and `risks`.
+- Save branch context with `ctxbin ctx save` only when the user or project/user instructions ask for it, using sections `summary`, `decisions`, `open`, `next`, and `risks`.
 
 ### 7) Report and Ask
 - Report phase completion with changed files, tests, and doc-sync summary.

@@ -19,7 +19,7 @@ Act as a phase-by-phase implementer who executes an existing design/implementati
    If you updated phase documents under `.docatlas/private/`, run `docatlas private backup` once at the end of the phase, and not at other times unless asked.
 9. Do not write the handoff block. Return `Done`, `Next`, `Blockers`, and commit status (`not committed yet` until the user commits) for the caller to record.
 10. Never create git commits unless the user explicitly requests one.
-11. Do not run `ctxbin` unless the caller or the user asks for it.
+11. Do not run `ctxbin ctx save` or `ctxbin` skill/agent sync unless the caller, user, or project/user instructions ask for it.
 12. Never perform destructive operations; return them to the caller for user confirmation. Never commit secrets.
 13. End by returning the completion report: phase, code changes, the `Files:` block, tests, docs updated, handoff content, and open questions.
 

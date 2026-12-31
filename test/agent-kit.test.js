@@ -91,7 +91,7 @@ test('kit upgrades retain the skill, rule and rendered Codex agent hashes publis
   const { manifest } = await checkAgentKit(repositoryKit);
   const versions = Object.fromEntries(manifest.items.map(item => [item.name, item.version]));
   assert.deepEqual([versions['doc-driven-designer-v1'], versions['doc-driven-implementer-v1'],
-    versions['doc-driven-reviewer-v1'], versions['doc-driven-maintainer-v1']], ['1.4.0', '1.4.0', '1.6.0', '1.2.1']);
+    versions['doc-driven-reviewer-v1'], versions['doc-driven-maintainer-v1']], ['1.4.0', '1.4.1', '1.6.0', '1.2.1']);
   for (const [name, version, hashes] of [
     ['doc-driven-designer-v1', '1.3.1', [
       ['agent', 'file', 'a885db63a9042427c520e08204238074b2933786157327f59647f9c544f04833'],
