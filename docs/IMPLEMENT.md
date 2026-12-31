@@ -2979,7 +2979,7 @@ Files:
 - `docs/IMPLEMENT.md` (modified)
 - `docs/MANUAL_TEST_CHECKLIST.md` (modified)
 
-## 0.9.0 배포 — 준비
+## 0.9.0 배포 — 완료
 
 Refs: RQ-21, RQ-38, RQ-39, RQ-40, DC-62
 
@@ -2990,7 +2990,8 @@ Refs: RQ-21, RQ-38, RQ-39, RQ-40, DC-62
 - [x] CHANGELOG의 Unreleased를 `0.9.0 — 2026-11-24`로 옮기고 리뷰 반영 동작(종료 코드 2, 앞 블록에 붙은 라벨, 일반 문장 무보고)을 맞춘다.
   0.8.0 표기의 `(planned)`를 뺀다(실제 게시 2026-11-08T00:15:53Z).
 - [x] check·Node 테스트·설치 통합·pack dry-run을 0.9.0 후보에서 실행한다.
-- [ ] 사용자가 고른 경로로 main에 반영하고, main의 플랫폼 CI 통과 뒤 `v0.9.0` 태그를 푸시한다. npm 게시와 provenance를 확인한다.
+- [x] 사용자가 고른 경로로 main에 반영하고, main의 플랫폼 CI 통과 뒤 `v0.9.0` 태그를 푸시한다. npm 게시와 provenance를 확인한다.
+  사용자 선택: PR을 만들고 병합, 태그는 Claude가 푸시한다(2026-11-24).
 
 기준 검증: `27201f7`의 check·Node 253·Chrome 56 통과. 종료: npm latest 0.9.0과 gitHead가 태그 커밋과 같다.
 
@@ -3002,6 +3003,17 @@ Files:
 - `package-lock.json` (modified)
 - `CHANGELOG.md` (modified)
 - `docs/DESIGN.md` (modified)
+- `docs/IMPLEMENT.md` (modified)
+
+게시(2026-11-24): [PR #6](https://github.com/superlucky84/docatlas/pull/6)의 플랫폼 CI 네 조합(macOS·Windows × Node 22·24)이 통과했고,
+사용자가 02:17:48Z에 병합했다(병합 커밋 `fba3e24`). main의 Platform checks run 45311323600 네 조합 통과 뒤 `fba3e24`에 경량 태그
+`v0.9.0`을 푸시했다(이전 태그와 같은 형식). Publish to npm run 45312117609가 성공했고 로그에 `+ docatlas@0.9.0`(65파일)과 서명된 provenance가 있다.
+게시 직후 npm 조회는 몇 분 동안 404·latest 0.8.0이었고, 02:26:55Z 게시 시각으로 registry에서 latest 0.9.0·gitHead `fba3e24`·provenance를 확인했다.
+빈 npm 캐시의 `npx docatlas@0.9.0`이 `--version` 0.9.0을 출력하고, 체크리스트 아래 붙은 펜스 기록을 읽고 라벨 메모를 `files-label`로 보고하며 종료 코드 1을 냈다.
+사용자 요청으로 `v0.9.0`에 영문 [GitHub 릴리스](https://github.com/superlucky84/docatlas/releases/tag/v0.9.0)를 Latest로 게시했다.
+0.8.0·0.7.0 노트와 같은 구성(요약·기능·패키징과 업그레이드·검증·링크)이다.
+
+Files:
 - `docs/IMPLEMENT.md` (modified)
 
 ## 정비자의 서비스 이력과 문서 구조 진단
